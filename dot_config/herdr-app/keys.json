@@ -1,8 +1,14 @@
 {
   "global": {
     "cmd-q": "app.quit",
-    "cmd-h": "app.hide",
-    "cmd-alt-h": "app.hide_others",
+    "cmd-h": "tab.prev",
+    "cmd-j": "space.next",
+    "cmd-k": "space.prev",
+    "cmd-l": "tab.next",
+    "cmd-alt-h": "pane.go:left",
+    "cmd-alt-j": "pane.go:down",
+    "cmd-alt-k": "pane.go:up",
+    "cmd-alt-l": "pane.go:right",
     "cmd-m": "window.minimize",
     "cmd-t": "tab.new",
     "cmd-w": "mod.open:safe-close-tab",
