@@ -44,7 +44,7 @@ karena `.zshrc` meng-source-nya secara senyap.
 
 | Path | Isi |
 |---|---|
-| `dot_zshenv` + `dot_config/zsh/` | zsh: XDG, history, completion (carapace), eza/bat, mise, zoxide, fzf, yazi, direnv, starship. **Tanpa oh-my-zsh.** |
+| `dot_zshenv` + `dot_config/shell/env.sh` + `dot_config/zsh/` | XDG dirs, shared `PATH` + `mise/shims`, `EDITOR=nvim`, zsh history/completion di XDG, carapace, eza/bat, zoxide, fzf, yazi, direnv, starship |
 | `dot_config/mise/` | versi pinned: bun, node (LTS), pnpm, rust, uv |
 | `dot_config/herdr/` | multiplexer: prefix `ctrl+space`, pane nav `ctrl+alt+hjkl` + arrows; plugin `vim-herdr-navigation` dipasang `run_onchange_after_herdr-plugins.sh` (dipin ke commit) |
 | `dot_config/herdr-app/` | Herdr desktop: `keys.json`, `settings.json`, personal mods (`copy-mode`, `safe-close-pane`, `safe-close-tab`) |

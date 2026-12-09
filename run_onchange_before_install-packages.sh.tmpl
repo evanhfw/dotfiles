@@ -13,7 +13,7 @@ set -uo pipefail
 # PATH script ini WAJIB punya ~/.local/bin dan shims mise di depan.
 # Tanpa ini: `mise` yang baru dipasang ke ~/.local/bin nggak kebaca oleh
 # `command -v mise` di baris berikutnya → `mise install` (script 'after')
-# di-skip SELAMANYA. Juga nvim tarball yang baru di-copy nggak ketemu.
+# di-skip SELAMANYA.
 # cargo: CARGO_HOME di XDG (~/.config/cargo), jadi binernya di $CARGO_HOME/bin.
 export PATH="$HOME/.local/bin:$HOME/.config/cargo/bin:$HOME/.local/share/mise/shims:$PATH"
 
