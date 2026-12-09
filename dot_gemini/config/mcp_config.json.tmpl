@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "--browserUrl=http://127.0.0.1:9222"
+      ],
+      "command": "npx",
+      "disabled": false
+    },
+    "hindsight-omp": {
+      "url": "https://z6.afrino-hake.ts.net:8888/mcp/omp/",
+      "headers": {
+        "Authorization": "Bearer {{ .hindsight_token }}"
+      },
+      "disabled": false
+    }
+  }
+}
