@@ -91,7 +91,7 @@
     "alt-down": "space.next",
     "ctrl-alt-c": "tab.new",
     "ctrl-alt-shift-c": "space.new",
-    "ctrl-alt-[": "mod.open:copy-mode",
+    "cmd-y": "mod.open:copy-mode",
     "cmd-c": "tab.new",
     "cmd-shift-c": "space.new",
     "cmd-escape": "mod.open:safe-close-pane"
