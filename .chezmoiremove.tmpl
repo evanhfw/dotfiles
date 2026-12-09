@@ -8,9 +8,7 @@
 # dan tetap aktif (mis. spec plugin nvim tetap di-load lazy.nvim).
 # Daftar di sini = satu-satunya cara membersihkannya dari mesin lama.
 
-{{ if ne .chezmoi.os "windows" -}}
 # tmux: setup lama, sekarang herdr (dot_config/herdr/config.toml).
 .tmux.conf
 .config/tmux
 .local/share/tmux
-{{- end }}

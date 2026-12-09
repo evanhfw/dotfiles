@@ -29,19 +29,4 @@ plugins.json
 *.log
 
 # --- Scope per-OS ------------------------------------------------------------
-{{ if eq .chezmoi.os "windows" }}
-# Windows: cuma VSCodium yang relevan.
-.config/**
-.gitconfig
-.zshenv
-Library/**
-{{ else }}
-AppData/**
-{{ end }}
-
-{{ if eq .chezmoi.os "darwin" }}
-# macOS punya lokasi VSCodium native sendiri.
-.config/VSCodium/**
-{{ else }}
-Library/**
-{{ end }}
+# Fokus Linux & macOS.

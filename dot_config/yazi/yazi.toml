@@ -17,10 +17,3 @@ show_hidden = true
 sort_by = "natural"
 sort_sensitive = false
 sort_dir_first = true
-
-[opener]
-# Eksplisit nvim, nggak bergantung $EDITOR. Default yazi pakai
-# `${EDITOR:-vi}` — kalau $EDITOR kosong, `Enter` di file teks buka vim.
-edit = [
-	{ run = "nvim %s", desc = "nvim", for = "unix", block = true },
-]
