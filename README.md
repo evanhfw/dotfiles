@@ -49,7 +49,6 @@ karena `.zshrc` meng-source-nya secara senyap.
 | `dot_config/herdr/` | multiplexer: prefix `ctrl+space`, pane nav `ctrl+alt+hjkl` + arrows; plugin `vim-herdr-navigation` dipasang `run_onchange_after_herdr-plugins.sh` (dipin ke commit) |
 | `dot_config/herdr-app/` | Herdr desktop: `keys.json`, `settings.json`, personal mods (`copy-mode`, `safe-close-pane`, `safe-close-tab`) |
 | `dot_config/yazi/` | file manager: `linemode=size`, keymap |
-| `dot_config/pi/` | pi coding agent: provider + packages |
 
 ## Struktur penting
 
