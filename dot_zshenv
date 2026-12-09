@@ -1,14 +1,8 @@
 # ~/.zshenv — dibaca zsh PALING AWAL, untuk SETIAP invocation.
 #
-# Tugasnya cuma satu: kunci ZDOTDIR supaya config selalu ada di
-# $XDG_CONFIG_HOME/zsh, apa pun yang di-set oleh /etc/zshenv, terminal
-# emulator, atau environment warisan dari sesi lama.
-#
-# Di Linux (Ubuntu/Arch) /etc/zsh/zshenv sudah mengeset ZDOTDIR, jadi file ini
-# yang dieksekusi. Di macOS/WSL, ZDOTDIR belum tentu di-set → file ini yang
-# jadi entry point. Isinya sengaja sama dengan ~/.config/zsh/.zshenv.
+# Sumber env bersama ada di ~/.config/shell/env.sh, lalu ZDOTDIR dikunci
+# terakhir agar zsh selalu membaca config dari $XDG_CONFIG_HOME/zsh.
 
-if [[ -z ${ZDOTDIR:-} ]]; then
-  export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
-  export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
-fi
+[ -f "$HOME/.config/shell/env.sh" ] && . "$HOME/.config/shell/env.sh"
+
+export ZDOTDIR="${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
