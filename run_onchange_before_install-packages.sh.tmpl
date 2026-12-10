@@ -73,6 +73,7 @@ brew install \
   ripgrep fd fzf lazygit node \
   starship zsh-autosuggestions zsh-syntax-highlighting zsh-completions \
   zoxide eza bat direnv carapace yazi \
+  imagemagick ffmpeg \
   mise herdr || warn_retry
 
 {{- else if eq .chezmoi.os "linux" }}
@@ -84,16 +85,16 @@ if command -v apt-get >/dev/null; then
   # zsh-completions NGGAK ADA di Ubuntu (dicek via Launchpad API) — jangan dipaksa.
   # Completion Debian datang dari zsh-common → /usr/share/zsh/vendor-completions,
   # dan .zshrc sudah mencari folder itu.
-  opt_pkgs="zsh-autosuggestions zsh-syntax-highlighting zoxide direnv bat fd-find eza"
+  opt_pkgs="zsh-autosuggestions zsh-syntax-highlighting zoxide direnv bat fd-find eza imagemagick ffmpeg wl-clipboard"
 elif command -v dnf >/dev/null; then
   install_pkgs dnf install -y zsh ripgrep fzf gcc make git curl unzip file nodejs npm
   opt_mgr=dnf
-  opt_pkgs="zsh-autosuggestions zsh-syntax-highlighting zoxide direnv bat fd-find eza"
+  opt_pkgs="zsh-autosuggestions zsh-syntax-highlighting zoxide direnv bat fd-find eza ImageMagick ffmpeg wl-clipboard"
 elif command -v pacman >/dev/null; then
   install_pkgs pacman -S --needed --noconfirm zsh ripgrep fzf base-devel git curl unzip file nodejs npm
   opt_mgr=pacman
   # Arch punya semuanya di [extra] (diverifikasi via API archlinux.org)
-  opt_pkgs="zsh-autosuggestions zsh-syntax-highlighting zsh-completions zoxide direnv bat fd eza yazi lazygit mise starship"
+  opt_pkgs="zsh-autosuggestions zsh-syntax-highlighting zsh-completions zoxide direnv bat fd eza yazi lazygit mise starship imagemagick ffmpeg wl-clipboard"
 else
   opt_mgr=""
   opt_pkgs=""
