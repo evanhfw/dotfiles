@@ -30,3 +30,9 @@ plugins.json
 
 # --- Scope per-OS ------------------------------------------------------------
 # Fokus Linux & macOS.
+{{ if ne .chezmoi.os "windows" }}
+AppData/**
+{{ end }}
+{{ if eq .chezmoi.os "windows" }}
+.config/herdr-app/**
+{{ end }}
