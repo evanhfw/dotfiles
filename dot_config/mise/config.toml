@@ -10,8 +10,9 @@
 # jadi kebaca JUGA oleh proses non-interactive (editor, LSP, agen, CI lokal).
 
 [tools]
-bun  = "1.4.2"
-node = "24.21.0"
+bun    = "1.4.2"
+neovim = "0.12.7"
+node   = "24.21.0"
 pnpm = "12.4.2"
 rust = "1.98.1"
 uv   = "0.12.16"
