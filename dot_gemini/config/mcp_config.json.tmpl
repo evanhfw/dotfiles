@@ -10,11 +10,34 @@
       "disabled": false
     },
     "hindsight-omp": {
-      "url": "https://z6.afrino-hake.ts.net:8888/mcp/omp/",
+      "url": "http://127.0.0.1:8888/mcp/omp/",
       "headers": {
-        "Authorization": "Bearer {{ .hindsight_token }}"
+        "Authorization": "Bearer {{ (rbw "homelab-hindsight-token").data.password }}"
       },
       "disabled": false
+    },
+    "rea": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "rea-agents@6.7.0",
+        "mcp"
+      ]
+    },
+    "context7": {
+      "serverUrl": "https://mcp.context7.com/mcp/oauth"
+    },
+    "open-design": {
+      "command": "/home/evan/.local/share/mise/installs/node/24.21.0/bin/node",
+      "args": [
+        "/home/evan/tools/open-design/apps/daemon/dist/cli.js",
+        "mcp",
+        "--daemon-url",
+        "http://127.0.0.1:7456"
+      ],
+      "env": {
+        "OD_DATA_DIR": "/home/evan/tools/open-design/.od"
+      }
     }
   }
 }

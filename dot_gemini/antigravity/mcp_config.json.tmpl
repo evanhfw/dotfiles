@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "open-design": {
+      "command": "/home/evan/.local/share/mise/installs/node/24.21.0/bin/node",
+      "args": [
+        "/home/evan/tools/open-design/apps/daemon/dist/cli.js",
+        "mcp",
+        "--daemon-url",
+        "http://127.0.0.1:7456"
+      ],
+      "env": {
+        "OD_DATA_DIR": "/home/evan/tools/open-design/.od"
+      }
+    },
+    "hindsight-omp": {
+      "url": "http://127.0.0.1:8888/mcp/omp/",
+      "headers": {
+        "Authorization": "Bearer {{ (rbw "homelab-hindsight-token").data.password }}"
+      },
+      "disabled": false
+    }
+  }
+}

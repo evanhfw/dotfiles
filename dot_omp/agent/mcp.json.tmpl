@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "rea": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "rea-agents@6.7.0",
+        "mcp"
+      ]
+    },
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp",
+      "headers": {
+        "Authorization": "Bearer {{ (rbw "homelab-context7-key").data.password }}"
+      }
+    },
+    "hindsight-omp": {
+      "type": "http",
+      "url": "http://127.0.0.1:8888/mcp/omp/",
+      "headers": {
+        "Authorization": "Bearer {{ (rbw "homelab-hindsight-token").data.password }}"
+      }
+    }
+  }
+}
