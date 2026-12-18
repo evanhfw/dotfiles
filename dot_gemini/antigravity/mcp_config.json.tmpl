@@ -1,5 +1,6 @@
 {
   "mcpServers": {
+{{- if eq .chezmoi.hostname "mybook-z6" }}
     "open-design": {
       "command": "/home/evan/.local/share/mise/installs/node/24.21.0/bin/node",
       "args": [
@@ -12,8 +13,9 @@
         "OD_DATA_DIR": "/home/evan/tools/open-design/.od"
       }
     },
+{{- end }}
     "hindsight-omp": {
-      "url": "http://127.0.0.1:8888/mcp/omp/",
+      "url": "{{ if eq .chezmoi.hostname "mybook-z6" }}http://127.0.0.1:8888/mcp/omp/{{ else }}https://hindsight-api.ehw.my.id/mcp/omp/{{ end }}",
       "headers": {
         "Authorization": "Bearer {{ (rbw "homelab-hindsight-token").data.password }}"
       },

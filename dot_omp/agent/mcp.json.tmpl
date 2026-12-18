@@ -18,7 +18,7 @@
     },
     "hindsight-omp": {
       "type": "http",
-      "url": "http://127.0.0.1:8888/mcp/omp/",
+      "url": "{{ if eq .chezmoi.hostname "mybook-z6" }}http://127.0.0.1:8888/mcp/omp/{{ else }}https://hindsight-api.ehw.my.id/mcp/omp/{{ end }}",
       "headers": {
         "Authorization": "Bearer {{ (rbw "homelab-hindsight-token").data.password }}"
       }

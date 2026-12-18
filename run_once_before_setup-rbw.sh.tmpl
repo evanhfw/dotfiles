@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Auto-configure rbw to point at self-hosted Vaultwarden and prompt login if interactive.
+set -uo pipefail
+
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+if ! command -v rbw >/dev/null 2>&1; then
+  echo "!! rbw belum terinstall — install dulu (macOS: brew install rbw pinentry-mac, Linux/WSL: apt/cargo/nix) lalu jalankan chezmoi apply"
+  exit 0
+fi
+
+rbw config set base_url https://vaultwarden.ehw.my.id
+rbw config set email evan.hanif.w@gmail.com
+{{- if eq .chezmoi.os "darwin" }}
+command -v pinentry-mac >/dev/null 2>&1 && rbw config set pinentry pinentry-mac
+{{- else }}
+command -v pinentry-tty >/dev/null 2>&1 && rbw config set pinentry pinentry-tty
+{{- end }}
+
+if ! rbw unlocked >/dev/null 2>&1; then
+  if [ -t 0 ]; then
+    echo "==> Login / unlock Vaultwarden (vaultwarden.ehw.my.id)..."
+    rbw login || rbw unlock || true
+  else
+    echo "!! rbw terkunci (non-interactive) — jalankan manual: rbw login && rbw sync"
+  fi
+fi
+rbw sync >/dev/null 2>&1 || true
