@@ -1,0 +1,13 @@
+{
+  "plugins": {
+    "caveman": {
+      "enabled": true
+    },
+    "i-have-adhd": {
+      "enabled": true
+    },
+    "ponytail": {
+      "enabled": true
+    }
+  }
+}
